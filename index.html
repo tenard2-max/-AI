@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>API Universe Dashboard</title>
+    <meta
+      name="description"
+      content="전세계 API, 공공데이터, AI, 금융, 지도, 교통, 실물자산 API를 탐색하는 개발자용 대시보드"
+    />
+    <link rel="stylesheet" href="./assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav">
+        <a class="brand" href="#overview" aria-label="API Universe Dashboard 홈">
+          <span class="brand-mark">API</span>
+          <span>
+            <strong>API Universe Dashboard</strong>
+            <small>Global API & Resource Intelligence</small>
+          </span>
+        </a>
+        <div class="nav-links">
+          <a href="#catalog">카탈로그</a>
+          <a href="#tree">트리</a>
+          <a href="#resource-intelligence">실물자산</a>
+          <a href="#roadmap">로드맵</a>
+          <a href="./README.md">GitHub 문서</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section id="overview" class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">Developer API Search Engine</p>
+          <h1>개발자가 API를 찾기 위해 구글 검색을 하지 않아도 되는 대시보드</h1>
+          <p>
+            공개 API, 공공 API, 기업 API, AI API, 금융 API, 지도 API, 교통 API,
+            의료 API, 클라우드 API, SaaS API, 실물자산 데이터를 하나의 탐색
+            경험으로 연결합니다.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#catalog">API 카탈로그 보기</a>
+            <a class="button ghost" href="#agent-builder">AI Agent Builder</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <span class="status-dot"></span>
+          <h2>최종 목표</h2>
+          <p>
+            API의 위키피디아 + 깃허브 + 스택오버플로우 + ChatGPT를 합친
+            개발자용 API 인텔리전스 플랫폼
+          </p>
+          <ul>
+            <li>API 자동 수집</li>
+            <li>문서/엔드포인트 분석</li>
+            <li>AI 추천 및 예제 코드 생성</li>
+            <li>원자재/에너지/공급망 데이터 확장</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="catalog" class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Interactive Catalog</p>
+          <h2>카테고리를 클릭하면 세부항목과 트리 구조로 이동합니다</h2>
+          <p>
+            검색어를 입력하거나 왼쪽 트리에서 항목을 선택하세요. 선택한 항목의
+            하위 카테고리, 주요 API 제공기관, 수집 대상, AI 분석 기능을 한 번에
+            볼 수 있습니다.
+          </p>
+        </div>
+
+        <div class="dashboard-shell">
+          <aside class="sidebar" aria-label="API 카테고리 트리">
+            <label class="search-label" for="searchInput">API / 카테고리 검색</label>
+            <input
+              id="searchInput"
+              class="search-input"
+              type="search"
+              placeholder="예: 부동산 실거래가, OpenAI, 구리, 버스"
+            />
+            <div id="tree" class="tree"></div>
+          </aside>
+
+          <section class="content-panel">
+            <div id="breadcrumb" class="breadcrumb"></div>
+            <div id="categoryDetail" class="category-detail"></div>
+            <div id="childGrid" class="card-grid"></div>
+          </section>
+
+          <aside class="detail-panel" aria-label="선택 항목 상세 정보">
+            <div id="detailPanel"></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="resource-intelligence" class="section split-section">
+        <div>
+          <p class="eyebrow">Real Asset Intelligence</p>
+          <h2>Global Resource Intelligence Platform</h2>
+          <p>
+            금융시장뿐 아니라 실제 경제를 움직이는 원자재, 에너지, 농산물,
+            물류, 공급망 데이터를 통합 수집하는 확장 영역입니다.
+          </p>
+        </div>
+        <div class="feature-list">
+          <article>
+            <h3>수집 항목</h3>
+            <p>실시간 가격, 선물가격, 현물가격, 재고량, 생산량, 수출입량, 공급망 위험도</p>
+          </article>
+          <article>
+            <h3>AI 분석</h3>
+            <p>가격 변동 원인, 곡물가격 예측, 에너지 수급 전망, 희토류 공급 위험 분석</p>
+          </article>
+          <article>
+            <h3>대시보드</h3>
+            <p>세계 자원 지도, 생산국 순위, 에너지 흐름 지도, 국가별 공급망 의존도</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="agent-builder" class="section split-section dark-card">
+        <div>
+          <p class="eyebrow">AI Agent Builder</p>
+          <h2>“버스 도착시간 알려주는 앱 만들고 싶어”</h2>
+          <p>
+            사용자의 앱 아이디어를 입력받아 필요한 API를 추천하고, 인증 방식,
+            예제 코드, DB 구조, 백엔드 템플릿까지 생성하는 기능입니다.
+          </p>
+        </div>
+        <div class="prompt-box">
+          <span>입력</span>
+          <strong>부동산 실거래가를 지도에 표시하는 앱을 만들고 싶어</strong>
+          <span>AI 출력</span>
+          <p>국토부 실거래가 API + VWorld 지도 API + PostgreSQL/PostGIS 구조 추천</p>
+        </div>
+      </section>
+
+      <section id="roadmap" class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Roadmap</p>
+          <h2>구축 단계</h2>
+        </div>
+        <div class="timeline">
+          <article><span>01</span><h3>API 카탈로그 MVP</h3><p>검색, 필터, 상세 페이지, 즐겨찾기</p></article>
+          <article><span>02</span><h3>문서 자동 수집</h3><p>OpenAPI, Swagger, GitHub, Developer Portal 크롤링</p></article>
+          <article><span>03</span><h3>AI 분석</h3><p>설명 요약, 인증 요약, 예제 코드 생성</p></article>
+          <article><span>04</span><h3>비교/관계도</h3><p>API 비교기, Force Graph, 유사 API 추천</p></article>
+          <article><span>05</span><h3>실물자산 확장</h3><p>원자재, 에너지, 농산물, 공급망 데이터 대시보드</p></article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>API Universe Dashboard · GitHub Pages ready static web project</p>
+    </footer>
+
+    <script src="./data/apis.js?v=docx3"></script>
+    <script src="./assets/js/docx-generator.js?v=docx3"></script>
+    <script src="./assets/js/app.js?v=docx3"></script>
+  </body>
+</html>

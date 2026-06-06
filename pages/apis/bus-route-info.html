@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>노선정보 API | API Universe Dashboard</title>
+    <link rel="stylesheet" href="../../assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav">
+        <a class="brand" href="../../index.html#bus-route-info">
+          <span class="brand-mark">API</span>
+          <span>
+            <strong>노선정보 API</strong>
+            <small>Transport / Bus Route</small>
+          </span>
+        </a>
+        <div class="nav-links">
+          <a href="../../index.html#bus-route-info">대시보드로 돌아가기</a>
+          <a href="#download-doc" data-download-manual>개발 매뉴얼 다운로드</a>
+          <a href="https://www.data.go.kr/" target="_blank" rel="noreferrer">공식 문서</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">API Detail Page</p>
+          <h1>노선정보 API 사용 페이지</h1>
+          <p>
+            버스 노선 목록, 정류소 목록, 경유지, 배차 정보를 조회하는 API입니다.
+            버스도착정보 API와 함께 사용하면 앱에서 노선 검색부터 도착 예정 시간
+            표시까지 연결할 수 있습니다.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="https://www.data.go.kr/" target="_blank" rel="noreferrer">공식 문서 열기</a>
+            <a class="button ghost" href="#download-doc" data-download-manual>개발 매뉴얼 다운로드</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <span class="status-dot"></span>
+          <h2>API 요약</h2>
+          <ul>
+            <li>제공기관: 공공데이터포털 / 지자체 교통정보</li>
+            <li>국가: KR</li>
+            <li>인증방식: ServiceKey</li>
+            <li>요금: 무료</li>
+            <li>형식: REST / JSON / XML</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Endpoints</p>
+          <h2>주요 엔드포인트</h2>
+        </div>
+        <div class="card-grid">
+          <article class="category-card endpoint-card">
+            <span class="method">GET</span>
+            <h4>/busrouteservice/getBusRouteList</h4>
+            <p>버스 노선 목록을 조회합니다.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="download-doc" class="section split-section">
+        <div>
+          <p class="eyebrow">DOCX Manual</p>
+          <h2>Word 개발 매뉴얼 다운로드</h2>
+          <p>
+            노선정보 API 개발 매뉴얼을 `.docx` 형식으로 생성합니다. Cursor에 이
+            문서를 첨부하면 노선 검색 기능과 후속 API 연결 구조를 개발할 수 있습니다.
+          </p>
+        </div>
+        <div class="prompt-box">
+          <span>파일 형식</span>
+          <p>bus-route-info-api-manual.docx</p>
+          <button id="downloadManual" class="button primary" type="button">DOCX 개발 매뉴얼 다운로드</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>API Universe Dashboard · 노선정보 API 상세 페이지</p>
+    </footer>
+    <script src="../../assets/js/docx-generator.js?v=docx3"></script>
+    <script>
+      const manualFallback = `# 노선정보 API 개발 매뉴얼
+
+## 1. 목표
+
+Cursor를 이용해 버스 노선 검색 기능을 만든다. 사용자가 노선명을 입력하면 백엔드가 노선정보 API를 호출하고 routeId를 확보한다.
+
+## 2. 핵심 흐름
+
+노선명 입력 -> 백엔드 프록시 호출 -> 공공데이터 API 호출 -> 노선 목록 표시 -> routeId 선택
+
+## 3. 보안 원칙
+
+인증키는 프론트엔드에 넣지 않고 백엔드 환경변수 BUS_API_SERVICE_KEY에 저장한다.
+`;
+
+      document.querySelectorAll("[data-download-manual], #downloadManual").forEach((element) => {
+        element.addEventListener("click", (event) => {
+          event.preventDefault();
+          downloadManual();
+        });
+      });
+
+      if (window.location.hash === "#download-doc") {
+        setTimeout(downloadManual, 300);
+      }
+
+      function downloadManual() {
+        window.ApiUniverseDocx.downloadMarkdownUrlAsDocx({
+          url: "../../docs/downloads/bus-route-info-doc.md",
+          filename: "bus-route-info-api-manual.docx",
+          title: "노선정보 API 개발 매뉴얼",
+          fallbackMarkdown: manualFallback,
+        });
+      }
+    </script>
+  </body>
+</html>

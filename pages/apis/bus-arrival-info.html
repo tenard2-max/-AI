@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>버스도착정보 API | API Universe Dashboard</title>
+    <link rel="stylesheet" href="../../assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav">
+        <a class="brand" href="../../index.html#bus-arrival-info">
+          <span class="brand-mark">API</span>
+          <span>
+            <strong>버스도착정보 API</strong>
+            <small>Transport / Bus Arrival</small>
+          </span>
+        </a>
+        <div class="nav-links">
+          <a href="../../index.html#bus-arrival-info">대시보드로 돌아가기</a>
+          <a href="#download-doc" data-download-manual>개발 매뉴얼 다운로드</a>
+          <a href="https://www.data.go.kr/" target="_blank" rel="noreferrer">공식 문서</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">API Detail Page</p>
+          <h1>버스도착정보 API 사용 페이지</h1>
+          <p>
+            정류소 ID 또는 노선 ID를 기준으로 실시간 버스 도착 예정 시간과 차량
+            위치 정보를 조회하는 API입니다. 실제 서비스에서는 공공데이터포털 또는
+            지자체별 교통정보 API의 인증키와 엔드포인트를 연결합니다.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#api-tester">요청 URL 만들기</a>
+            <a class="button ghost" href="#download-doc" data-download-manual>개발 매뉴얼 다운로드</a>
+          </div>
+        </div>
+        <div class="hero-card">
+          <span class="status-dot"></span>
+          <h2>API 요약</h2>
+          <ul>
+            <li>제공기관: 공공데이터포털 / 지자체 교통정보</li>
+            <li>국가: KR</li>
+            <li>인증방식: ServiceKey</li>
+            <li>요금: 무료</li>
+            <li>형식: REST / JSON / XML</li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="api-tester" class="section split-section">
+        <div>
+          <p class="eyebrow">Request Builder</p>
+          <h2>요청 URL 생성</h2>
+          <p>
+            API 요청 URL은 “어느 서버에, 어떤 기능을, 어떤 조건으로, 어떤 인증키를
+            붙여서 요청할 것인가”를 하나의 주소로 표현한 것입니다. 초보자는 먼저
+            이 구조를 이해해야 문서를 읽을 때 길을 잃지 않습니다.
+          </p>
+          <div class="learning-note">
+            <h3>요청 URL을 만드는 이유</h3>
+            <p>
+              브라우저나 앱은 API 서버에 그냥 “버스 언제 와?”라고 말할 수 없습니다.
+              대신 정해진 endpoint 주소에 `serviceKey`, `stationId`, `_type` 같은
+              파라미터를 붙여서 요청해야 합니다. 이 보드는 그 주소를 직접 조립해
+              보면서 API 호출 원리를 배우기 위한 교육용 도구입니다.
+            </p>
+          </div>
+        </div>
+        <div class="prompt-box">
+          <label class="search-label" for="serviceKey">ServiceKey</label>
+          <input id="serviceKey" class="search-input" placeholder="공공데이터포털 인증키" />
+
+          <label class="search-label" for="stationId">정류소 ID</label>
+          <input id="stationId" class="search-input" placeholder="예: 123456" />
+
+          <label class="search-label" for="baseUrl">Endpoint</label>
+          <input
+            id="baseUrl"
+            class="search-input"
+            value="https://apis.data.go.kr/busarrivalservice/getBusArrivalList"
+          />
+
+          <button id="buildUrl" class="button primary" type="button">요청 URL 생성</button>
+          <p id="resultUrl" class="generated-url">생성된 URL이 여기에 표시됩니다.</p>
+          <p class="helper-text">
+            생성된 URL은 “학습용 예시”입니다. 실제 공공데이터 API는 제공기관마다
+            endpoint와 파라미터명이 다를 수 있으므로 공식 문서에서 최종 값을 확인해야 합니다.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Endpoints</p>
+          <h2>주요 엔드포인트</h2>
+          <p>
+            아래의 `GET` 버튼은 HTTP 요청 방식입니다. `GET`은 서버에 데이터를
+            새로 저장하거나 수정하지 않고, 이미 존재하는 정보를 조회할 때 사용하는
+            방식입니다. 카드를 클릭하면 이 endpoint를 언제 쓰는지, 어떤 값을 넣어야
+            하는지, 요청 URL 생성기가 어떤 주소로 바뀌는지 확인할 수 있습니다.
+          </p>
+        </div>
+        <div class="card-grid">
+          <article
+            class="category-card endpoint-card selected"
+            data-endpoint="arrival"
+            tabindex="0"
+            role="button"
+          >
+            <span class="method">GET</span>
+            <h4>/busarrivalservice/getBusArrivalList</h4>
+            <p>
+              정류소 ID를 기준으로 “이 정류장에 어떤 버스가 몇 분 뒤 도착하는지”를
+              조회합니다. 버스 도착 알림 앱의 핵심 기능에 해당합니다.
+            </p>
+          </article>
+          <article class="category-card endpoint-card" data-endpoint="location" tabindex="0" role="button">
+            <span class="method">GET</span>
+            <h4>/buslocationservice/getBusLocationList</h4>
+            <p>
+              노선 ID를 기준으로 “현재 버스 차량들이 어느 위치에 있는지”를 조회합니다.
+              지도 위에 버스 아이콘을 움직이게 만들 때 사용합니다.
+            </p>
+          </article>
+        </div>
+        <div id="endpointExplanation" class="learning-panel"></div>
+      </section>
+
+      <section class="section split-section dark-card">
+        <div>
+          <p class="eyebrow">Examples</p>
+          <h2>예제 코드</h2>
+          <p>
+            오른쪽의 세 가지 예제는 같은 API 요청을 서로 다른 환경에서 실행하는
+            방법입니다. `Curl`은 터미널에서 가장 빠르게 API가 살아있는지 확인할 때,
+            `JavaScript`는 웹 화면에서 데이터를 가져올 때, `Python`은 데이터 수집,
+            분석, 자동화 스크립트를 만들 때 사용합니다.
+          </p>
+          <div class="learning-note">
+            <h3>초보자가 꼭 알아야 할 점</h3>
+            <p>
+              세 예제의 목적은 모두 같습니다. URL로 API 서버에 요청을 보내고, 서버가
+              돌려준 JSON/XML 응답을 받아서 앱에서 사용할 데이터로 바꾸는 것입니다.
+              언어가 달라 보여도 “요청한다 → 응답을 받는다 → 필요한 필드를 꺼낸다”는
+              흐름은 동일합니다.
+            </p>
+          </div>
+        </div>
+        <div class="prompt-box">
+          <span>Curl</span>
+          <code>curl "https://apis.data.go.kr/busarrivalservice/getBusArrivalList?serviceKey=YOUR_KEY&stationId=123456&_type=json"</code>
+          <p class="helper-text">
+            Curl은 브라우저나 앱을 만들기 전에 터미널에서 API를 빠르게 시험하는 도구입니다.
+            응답이 정상인지, 인증키가 맞는지, 파라미터명이 맞는지 확인할 때 가장 먼저 씁니다.
+          </p>
+          <span>JavaScript</span>
+          <code>const res = await fetch(url); const data = await res.json();</code>
+          <p class="helper-text">
+            JavaScript 예제는 웹 페이지에서 “버스 도착 정보 보기” 버튼을 눌렀을 때
+            API를 호출하고, 받은 데이터를 화면 카드나 목록으로 표시하는 상황을 설명합니다.
+          </p>
+          <span>Python</span>
+          <code>data = requests.get(url).json()</code>
+          <p class="helper-text">
+            Python 예제는 정해진 시간마다 버스 정보를 수집하거나, 여러 정류장의 데이터를
+            한꺼번에 저장하고 분석하는 자동화 작업에 적합합니다.
+          </p>
+        </div>
+      </section>
+
+      <section id="download-doc" class="section split-section">
+        <div>
+          <p class="eyebrow">DOCX Manual</p>
+          <h2>Word 개발 매뉴얼 다운로드</h2>
+          <p>
+            아래 버튼은 Markdown 원본 매뉴얼을 읽어 Word에서 열 수 있는 `.docx`
+            문서로 변환합니다. Cursor에 이 문서를 첨부하면 버스 도착정보 앱을
+            실제로 개발할 수 있는 지시서로 사용할 수 있습니다.
+          </p>
+        </div>
+        <div class="prompt-box">
+          <span>파일 형식</span>
+          <p>bus-arrival-info-api-manual.docx</p>
+          <button id="downloadManual" class="button primary" type="button">DOCX 개발 매뉴얼 다운로드</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>API Universe Dashboard · 버스도착정보 API 상세 페이지</p>
+    </footer>
+
+    <script src="../../assets/js/docx-generator.js?v=docx3"></script>
+    <script>
+      const buildButton = document.querySelector("#buildUrl");
+      const resultUrl = document.querySelector("#resultUrl");
+      const baseUrlInput = document.querySelector("#baseUrl");
+      const endpointExplanation = document.querySelector("#endpointExplanation");
+      const endpoints = {
+        arrival: {
+          label: "정류소별 버스 도착 예정 정보 조회",
+          baseUrl: "https://apis.data.go.kr/busarrivalservice/getBusArrivalList",
+          mainParameter: "stationId",
+          mainParameterLabel: "정류소 ID",
+          sampleValue: "123456",
+          description:
+            "사용자가 특정 정류장을 선택했을 때, 해당 정류장에 도착할 버스 목록과 예상 도착 시간을 보여주는 기능입니다.",
+          beginnerTip:
+            "처음에는 정류소 ID 하나만 넣고 테스트하세요. 정상 응답을 받은 뒤 노선명, 남은 정류장 수, 도착 예정 시간 같은 필드를 화면에 표시하면 됩니다.",
+        },
+        location: {
+          label: "노선별 버스 위치 정보 조회",
+          baseUrl: "https://apis.data.go.kr/buslocationservice/getBusLocationList",
+          mainParameter: "routeId",
+          mainParameterLabel: "노선 ID",
+          sampleValue: "ROUTE_ID",
+          description:
+            "사용자가 버스 노선을 선택했을 때, 해당 노선의 차량들이 현재 어디쯤 운행 중인지 지도나 목록에 표시하는 기능입니다.",
+          beginnerTip:
+            "노선 위치 API는 지도 API와 함께 쓰면 이해하기 쉽습니다. 먼저 응답에서 좌표 또는 정류장 순번을 찾고, 그 값을 지도 위에 표시하는 식으로 확장하세요.",
+        },
+      };
+      let selectedEndpoint = endpoints.arrival;
+      const manualFallback = `# 버스도착정보 API 개발 매뉴얼
+
+## 1. 목표
+
+Cursor를 이용해 정류소 ID를 입력하면 버스 도착 예정 정보를 조회하는 웹앱을 만든다.
+
+## 2. 핵심 흐름
+
+사용자 입력 -> 프론트엔드 -> FastAPI 백엔드 -> 공공데이터 API -> 응답 정리 -> 화면 표시
+
+## 3. 보안 원칙
+
+인증키는 프론트엔드에 넣지 않는다. 백엔드 환경변수 BUS_API_SERVICE_KEY에 저장한다.
+
+## 4. Cursor 개발 프롬프트
+
+이 문서를 기준으로 버스 도착정보 조회 웹앱을 만들어줘. 사용자가 정류소 ID를 입력하면 백엔드가 공공데이터 API를 호출하고, 결과를 카드 UI로 보여줘. 로딩, 에러, 빈 결과 상태를 모두 구현해줘.
+`;
+
+      buildButton.addEventListener("click", () => {
+        const baseUrl = baseUrlInput.value.trim();
+        const serviceKey = document.querySelector("#serviceKey").value.trim() || "YOUR_SERVICE_KEY";
+        const queryValue = document.querySelector("#stationId").value.trim() || selectedEndpoint.sampleValue;
+        const url = `${baseUrl}?serviceKey=${encodeURIComponent(serviceKey)}&${selectedEndpoint.mainParameter}=${encodeURIComponent(queryValue)}&_type=json`;
+
+        resultUrl.textContent = url;
+      });
+
+      document.querySelectorAll("[data-endpoint]").forEach((card) => {
+        card.addEventListener("click", () => selectEndpoint(card.dataset.endpoint));
+        card.addEventListener("keydown", (event) => {
+          if (event.key === "Enter" || event.key === " ") selectEndpoint(card.dataset.endpoint);
+        });
+      });
+
+      document.querySelectorAll("[data-download-manual], #downloadManual").forEach((element) => {
+        element.addEventListener("click", (event) => {
+          event.preventDefault();
+          downloadManual();
+        });
+      });
+
+      if (window.location.hash === "#download-doc") {
+        setTimeout(downloadManual, 300);
+      }
+
+      function selectEndpoint(endpointKey) {
+        selectedEndpoint = endpoints[endpointKey];
+        baseUrlInput.value = selectedEndpoint.baseUrl;
+        document.querySelector("#stationId").placeholder = `예: ${selectedEndpoint.sampleValue}`;
+        document.querySelector('label[for="stationId"]').textContent = selectedEndpoint.mainParameterLabel;
+        document.querySelectorAll("[data-endpoint]").forEach((card) => {
+          card.classList.toggle("selected", card.dataset.endpoint === endpointKey);
+        });
+        renderEndpointExplanation();
+      }
+
+      function renderEndpointExplanation() {
+        endpointExplanation.innerHTML = `
+          <h3>${selectedEndpoint.label}</h3>
+          <p>${selectedEndpoint.description}</p>
+          <div class="explanation-grid">
+            <article>
+              <h4>왜 필요한가?</h4>
+              <p>앱 화면은 사용자가 이해할 수 있는 문장과 카드로 보여주지만, API 서버는 정해진 endpoint와 파라미터로만 대화합니다. 이 endpoint는 그 대화의 입구입니다.</p>
+            </article>
+            <article>
+              <h4>무엇을 입력하나?</h4>
+              <p><strong>${selectedEndpoint.mainParameter}</strong> 값을 넣습니다. 이 값은 사용자가 선택한 정류소나 노선을 API 서버가 알아볼 수 있도록 해주는 고유 ID입니다.</p>
+            </article>
+            <article>
+              <h4>강사 코멘트</h4>
+              <p>${selectedEndpoint.beginnerTip}</p>
+            </article>
+          </div>
+        `;
+      }
+
+      function downloadManual() {
+        window.ApiUniverseDocx.downloadMarkdownUrlAsDocx({
+          url: "../../docs/downloads/bus-arrival-info-doc.md",
+          filename: "bus-arrival-info-api-manual.docx",
+          title: "버스도착정보 API 개발 매뉴얼",
+          fallbackMarkdown: manualFallback,
+        });
+      }
+
+      renderEndpointExplanation();
+    </script>
+  </body>
+</html>

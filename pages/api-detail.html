@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>API 상세 학습 페이지 | API Universe Dashboard</title>
+    <link rel="stylesheet" href="../assets/css/styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav">
+        <a class="brand" href="../index.html#catalog">
+          <span class="brand-mark">API</span>
+          <span>
+            <strong id="pageBrand">API 상세 학습 페이지</strong>
+            <small>Beginner Friendly API Guide</small>
+          </span>
+        </a>
+        <div class="nav-links">
+          <a href="../index.html#catalog">대시보드</a>
+          <a href="#how-to-use">사용 방법</a>
+          <a href="#examples">예제 코드</a>
+          <a href="#download-doc">개발 매뉴얼 다운로드</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow" id="breadcrumbText">API Universe</p>
+          <h1 id="apiTitle">API 상세 학습 페이지</h1>
+          <p id="apiDescription">
+            이 페이지는 선택한 API 후보를 처음 접하는 사용자가 개념, 신청 방법,
+            호출 흐름, 예제 코드를 순서대로 이해하도록 구성된 교육용 페이지입니다.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#how-to-use">처음부터 따라하기</a>
+            <button id="downloadDocTop" class="button primary" type="button" onclick="window.downloadApiDetailManual()">DOCX 개발 매뉴얼 다운로드</button>
+          </div>
+        </div>
+        <div class="hero-card">
+          <span class="status-dot"></span>
+          <h2>초보자 핵심 요약</h2>
+          <ul id="summaryList"></ul>
+        </div>
+      </section>
+
+      <section class="section split-section">
+        <div>
+          <p class="eyebrow">What Is This API?</p>
+          <h2>이 API로 무엇을 만들 수 있나요?</h2>
+          <p id="useCaseIntro"></p>
+        </div>
+        <div class="feature-list" id="useCaseGrid"></div>
+      </section>
+
+      <section id="how-to-use" class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Step By Step</p>
+          <h2>처음 사용하는 순서</h2>
+          <p>
+            초보자는 API 문서를 처음부터 모두 읽기보다, 아래 순서대로 작은 요청을
+            한 번 성공시키는 것이 가장 빠릅니다.
+          </p>
+        </div>
+        <div class="timeline" id="stepTimeline"></div>
+      </section>
+
+      <section class="section split-section dark-card">
+        <div>
+          <p class="eyebrow">Request Builder</p>
+          <h2>요청 URL 구조 이해</h2>
+          <p>
+            실제 엔드포인트는 제공기관마다 다르지만 대부분의 API는
+            `base URL + endpoint + query parameter + authentication` 구조로
+            호출합니다.
+          </p>
+          <div class="learning-note">
+            <h3>초보자에게 요청 URL이 중요한 이유</h3>
+            <p id="requestExplanation"></p>
+          </div>
+        </div>
+        <div class="prompt-box">
+          <label class="search-label" for="baseUrl">Base URL</label>
+          <input id="baseUrl" class="search-input" />
+
+          <label class="search-label" for="apiKey">API Key / Service Key</label>
+          <input id="apiKey" class="search-input" placeholder="YOUR_API_KEY" />
+
+          <label class="search-label" for="queryValue">검색어 또는 ID</label>
+          <input id="queryValue" class="search-input" placeholder="예: stationId, keyword, resourceId" />
+
+          <button id="buildUrl" class="button primary" type="button">예시 요청 URL 만들기</button>
+          <p id="resultUrl" class="generated-url">생성된 URL이 여기에 표시됩니다.</p>
+          <p class="helper-text">
+            이 URL은 학습용 구조 예시입니다. 실제 서비스에서는 공식 문서의 endpoint,
+            인증 파라미터명, 필수 입력값, 응답 형식을 확인한 뒤 백엔드에서 호출하세요.
+          </p>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Endpoint Concepts</p>
+          <h2>GET endpoint를 클릭한다는 의미</h2>
+          <p>
+            API 문서에서 `GET`, `POST`, `PUT`, `DELETE` 같은 단어를 자주 보게 됩니다.
+            초보자에게 가장 먼저 필요한 것은 `GET`입니다. `GET`은 서버에 저장된
+            정보를 조회하는 방식입니다. 버튼처럼 보이는 endpoint 카드는 “이 기능을
+            선택해서 어떤 데이터를 조회할지 정한다”는 뜻입니다.
+          </p>
+        </div>
+        <div class="card-grid" id="endpointConceptGrid"></div>
+        <div id="endpointConceptExplanation" class="learning-panel"></div>
+      </section>
+
+      <section id="examples" class="section">
+        <div class="section-heading">
+          <p class="eyebrow">Examples</p>
+          <h2>예제 코드</h2>
+          <p>
+            아래 코드는 모두 같은 목적을 가집니다. “API 서버에 요청을 보내고,
+            응답을 받아서, 앱에서 사용할 데이터로 바꾸는 과정”입니다. 표현된 위치가
+            오른쪽인 이유는 사용자가 설명을 읽으면서 바로 옆에서 실행 예제를 비교할
+            수 있게 하기 위해서입니다.
+          </p>
+        </div>
+        <div class="card-grid">
+          <article class="category-card endpoint-card">
+            <span class="method">CURL</span>
+            <h4>터미널에서 바로 테스트</h4>
+            <p>
+              Curl은 앱을 만들기 전 API가 실제로 응답하는지 가장 빠르게 확인하는
+              방법입니다. 인증키가 맞는지, endpoint 주소가 맞는지, 파라미터 이름이
+              맞는지를 검증할 때 사용합니다.
+            </p>
+            <code id="curlExample"></code>
+          </article>
+          <article class="category-card endpoint-card">
+            <span class="method">JS</span>
+            <h4>JavaScript fetch</h4>
+            <p>
+              JavaScript는 웹 대시보드나 프론트엔드 화면에서 API 데이터를 가져올 때
+              사용합니다. 버튼 클릭, 검색어 입력, 필터 변경 같은 사용자 행동과 API
+              호출을 연결하는 데 적합합니다.
+            </p>
+            <code id="jsExample"></code>
+          </article>
+          <article class="category-card endpoint-card">
+            <span class="method">PY</span>
+            <h4>Python requests</h4>
+            <p>
+              Python은 데이터 수집, 정기 배치, AI 분석, 리포트 생성에 많이 씁니다.
+              API 응답을 저장하고 가공한 뒤 데이터베이스나 분석 모델로 넘길 때
+              이해하기 쉬운 출발점입니다.
+            </p>
+            <code id="pythonExample"></code>
+          </article>
+        </div>
+      </section>
+
+      <section id="download-doc" class="section split-section">
+        <div>
+          <p class="eyebrow">Downloadable Manual</p>
+          <h2>개발 매뉴얼 다운로드</h2>
+          <p>
+            현재 화면의 내용을 Word에서 열 수 있는 `.docx` 개발 매뉴얼로 만들어
+            다운로드합니다. Cursor에 첨부하면 API 연동 기능을 실제로 개발하기 위한
+            요구사항 문서로 사용할 수 있습니다.
+          </p>
+        </div>
+        <div class="prompt-box">
+          <span>포함 내용</span>
+          <p>개요, 사용 사례, 호출 순서, 인증 방식, 예제 코드, 운영 주의사항</p>
+          <button id="downloadDoc" class="button primary" type="button" onclick="window.downloadApiDetailManual()">DOCX 개발 매뉴얼 다운로드</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>API Universe Dashboard · Beginner Friendly API Education Page</p>
+    </footer>
+
+    <script src="../data/apis.js?v=docx5"></script>
+    <script src="../assets/js/docx-generator.js?v=docx5"></script>
+    <script src="../assets/js/api-detail.js?v=docx5"></script>
+  </body>
+</html>
